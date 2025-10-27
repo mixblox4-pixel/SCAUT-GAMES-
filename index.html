@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Site de Jogos</title>scaut games
+    <style>
+        body {t
+            font-family: Arial, sans-serif;
+            background-color: #1e1e2f;
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+        }
+        h1 {
+            color: #f39c12;
+        }
+        .game-button {
+            display: inline-block;
+            padding: 15px 30px;
+            margin: 10px;
+            font-size: 18px;
+            color: #fff;
+            background-color: #3498db;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .game-button:hover {
+            background-color: #2980b9;
+        }
+        .game-container {
+            margin-top: 30px;
+        }
+        .hidden {
+            display: none;
+        }
+        input {
+            padding: 10px;
+            font-size: 16px;
+        }
+        #dice-result {
+            font-size: 24px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Bem-vindo ao Meu Site de Jogos!</h1>
+    <p>Escolha um jogo para jogar:</p>
+
+    <button class="game-button" onclick="showGame('guess')">Jogo de Adivinhação</button>
+    <button class="game-button" onclick="showGame('dice')">Jogo do Dado</button>
+    <button class="game-button" onclick="showGame('clicker')">Jogo Clicker</button>
+
+    <div class="game-container">
+
+        <!-- Jogo de Adivinhação -->
+        <div id="guess" class="hidden">
+            <h2>Jogo de Adivinhação</h2>
+            <p>Adivinhe um número de 1 a 10:</p>
+            <input type="number" id="guess-input" min="1" max="10">
+            <button onclick="checkGuess()">Chutar</button>
+            <p id="guess-result"></p>
+        </div>
+
+        <!-- Jogo do Dado -->
+        <div id="dice" class="hidden">
+            <h2>Jogo do Dado</h2>
+            <button onclick="rollDice()">Lançar o dado</button>
+            <p id="dice-result"></p>
+        </div>
+
+        <!-- Jogo Clicker -->
+        <div id="clicker" class="hidden">
+            <h2>Jogo Clicker</h2>
+            <p>Clique no botão o máximo de vezes que conseguir!</p>
+            <a href="https://www.scautgames.com"
+            <button onclick="clickCounter()">Clique!</button>
+            <p>Cliques: <span id="click-count">0</span></p>
+        </div>
+
+    </div>
+
+    <footer style="margin-top:50px;">
+        <p>&copy; 2025 Meu Site de Jogos</p>
+    </footer>
+
+    <script>
+        // Mostrar o jogo selecionado
+        function showGame(gameId) {
+            const games = ['guess', 'dice', 'clicker'];
+            games.forEach(g => document.getElementById(g).classList.add('hidden'));
+            document.getElementById(gameId).classList.remove('hidden');
+        }
+
+        // Jogo de Adivinhação
+        const secretNumber = Math.floor(Math.random() * 10) + 1;
+        function checkGuess() {
+            const userGuess = parseInt(document.getElementById('guess-input').value);
+            const result = document.getElementById('guess-result');
+            if(userGuess === secretNumber) {
+                result.textContent = 'Parabéns! Você acertou!';
+            } else {
+                result.textContent = 'Errou! Tente novamente.';
+            }
+        }
+
+        // Jogo do Dado
+        function rollDice() {
+            const roll = Math.floor(Math.random() * 6) + 1;
+            document.getElementById('dice-result').textContent = `Você tirou: ${roll}`;
+        }
+
+        // Jogo Clicker
+        let clicks = 0;
+        function clickCounter() {
+            clicks++;
+            document.getElementById('click-count').textContent = clicks;
+        }
+    </script>
+</body>
+</html>
+`html <!DOCTYPE html> <html lang="pt-BR"> <head> <meta charset="UTF-8"> <title>Jogo de Damas</title> <style> body { font-family: Arial, sans-serif; background: #222; color: #fff; text-align: center; margin: 0; padding: 0; } h1 { margin-top: 15px; } #tabuleiro { display: grid; grid-template-columns: repeat(8, 60px); grid-template-rows: repeat(8, 60px); margin: 20px auto; border: 4px solid #333; width: 480px; height: 480px; touch-action: manipulation; } .casa { width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; font-size: 36px; cursor: pointer; } .preta { background: #444; } .branca { background: #eee; } .peca-vermelha { color: red; text-shadow: 0 0 5px black; } .peca-azul { color: cyan; text-shadow: 0 0 5px black; } .selecionada { outline: 3px solid yellow; } @media (max-width: 600px) { #tabuleiro { grid-template-columns: repeat(8, 40px); grid-template-rows: repeat(8, 40px); width: 320px; height: 320px; } .casa { width: 40px; height: 40px; font-size: 24px; } } </style> </head> <body> <h1>♟️ Jogo de Damas</h1> <p>Jogador 1: 🔴 &nbsp; | &nbsp; Jogador 2: 🔵</p> <div id="tabuleiro"></div> <p id="turno">Vez de: 🔴 Vermelho</p> <script> const tabuleiro = document.getElementById("tabuleiro"); const turnoTexto = document.getElementById("turno"); let turno = "vermelho"; let selecionada = null; let casas = []; function criarTabuleiro() { tabuleiro.innerHTML = ""; casas = []; for (let linha = 0; linha < 8; linha++) { for (let coluna = 0; coluna < 8; coluna++) { const casa = document.createElement("div"); casa.classList.add("casa"); if ((linha + coluna) % 2 === 0) { casa.classList.add("branca"); } else { casa.classList.add("preta"); if (linha < 3) casa.innerHTML = "🔵"; if (linha > 4) casa.innerHTML = "🔴"; } casa.dataset.linha = linha; casa.dataset.coluna = coluna; casa.addEventListener("click", () => clicarCasa(casa)); tabuleiro.appendChild(casa); casas.push(casa); } } } function clicarCasa(casa) { const linha = parseInt(casa.dataset.linha); const coluna = parseInt(casa.dataset.coluna); const peca = casa.innerHTML; // Selecionar peça if (!selecionada && peca !== "" && ((turno === "vermelho" && peca === "🔴") || (turno === "azul" && peca === "🔵"))) { selecionada = casa; casa.classList.add("selecionada"); return; } // Mover peça if (selecionada && casa !== selecionada) { moverPeca(selecionada, casa); selecionada.classList.remove("selecionada"); selecionada = null; } } function moverPeca(origem, destino) { const linhaOrigem = parseInt(origem.dataset.linha); const colunaOrigem = parseInt(origem.dataset.coluna); const linhaDestino = parseInt(destino.dataset.linha); const colunaDestino = parseInt(destino.dataset.coluna); const peca = origem.innerHTML; if (destino.innerHTML !== "") return; const direcao = (turno === "vermelho") ? -1 : 1; const difLinha = linhaDestino - linhaOrigem; const difColuna = Math.abs(colunaDestino - colunaOrigem); // Movimento simples if (difLinha === direcao && difColuna === 1) { destino.innerHTML = peca; origem.innerHTML = ""; mudarTurno(); } // Captura if (difLinha === direcao * 2 && difColuna === 2) { const meioLinha = (linhaOrigem + linhaDestino) / 2; const meioColuna = (colunaOrigem + colunaDestino) / 2; const casaMeio = casas.find(c => c.dataset.linha == meioLinha && c.dataset.coluna == meioColuna); if (casaMeio && casaMeio.innerHTML !== "" && casaMeio.innerHTML !== peca) { casaMeio.innerHTML = ""; destino.innerHTML = peca; origem.innerHTML = ""; mudarTurno(); } } } function mudarTurno() { turno = (turno === "vermelho") ? "azul" : "vermelho"; turnoTexto.textContent = "Vez de: " + (turno === "vermelho" ? "🔴 Vermelho" : "🔵 Azul"); } criarTabuleiro(); </script> </body> </html>
